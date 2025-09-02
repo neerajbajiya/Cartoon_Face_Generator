@@ -62,3 +62,75 @@ source venv/bin/activate  # On Windows: venv\\Scripts\\activate
 pip install jupyter numpy matplotlib torch torchvision
 # Or, if using TensorFlow:
 # pip install tensorflow
+```
+## Usage
+
+Launch Jupyter Notebook:
+
+jupyter notebook
+
+
+Open either:
+
+cartoon_face_dcgan.ipynb
+
+06b-anime-dcgan.ipynb
+
+Run through the cells following this workflow:
+
+Load & preprocess dataset
+
+Define DCGAN generator and discriminator
+
+Train the model (observe training loss & generated samples)
+
+Save or evaluate results (e.g., image grids at checkpoints)
+
+## Dataset
+
+The notebooks require a dataset of cartoon/anime faces. Suggested datasets:
+
+CartoonSet (cartoon-style faces)
+
+Danbooru2020 or Anime Faces Dataset (anime-style faces)
+
+Expected Folder Structure:
+data/
+├── cartoon_faces/
+│   └── *.jpg
+└── anime_faces/
+    └── *.jpg
+
+🧠 Model & Training
+
+The DCGAN model consists of:
+
+Generator
+Uses transposed convolutions to generate images from noise vectors.
+
+Discriminator
+Uses convolutional layers to classify images as real or fake.
+
+Training Details:
+
+Optimizer: Adam
+
+Loss Function: Binary Cross-Entropy (BCE Loss)
+
+Hyperparameters: learning rate, batch size, number of epochs
+
+Adjustments may be made for cartoon/anime datasets to improve clarity and diversity
+
+## Results & Outputs
+
+Generated Images: Grids of cartoon/anime faces at training checkpoints
+
+Training Behavior: Loss curves for generator & discriminator
+
+Observations:
+
+Improved clarity with more epochs
+
+Increasing stylization & diversity in generated outputs
+
+(Consider adding sample generated images in a results/ or examples/ folder.)
